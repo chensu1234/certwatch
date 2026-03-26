@@ -1,0 +1,60 @@
+# Binaries
+certwatch
+certwatch.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.html
+
+# Dependency directories
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+log/
+
+# Certificates (never commit actual certs!)
+*.pem
+*.crt
+*.key
+*.p12
+*.pfx
+
+# Config with secrets (keep example)
+config/config.yaml
+!.config.yaml.example
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+build/
+
+# Backup files
+*.backup.*
+
+# Temporary files
+tmp/
+temp/

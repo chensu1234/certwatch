@@ -1,0 +1,139 @@
+# CertWatch Configuration Example
+#
+# Copy this file to ~/.config/certwatch/config.yaml or ./config/config.yaml
+# and customize for your environment.
+#
+# Sensitive values can be set via environment variables using ${VAR_NAME} syntax.
+
+# =============================================================================
+# GLOBAL SETTINGS
+# =============================================================================
+
+# How often to check certificates (supports: 1h, 24h, 168h, etc.)
+check_interval: 24h
+
+# Log level: debug, info, warn, error
+log_level: info
+
+# Log file path (leave empty for stdout only)
+log_file: ./log/certwatch.log
+
+# =============================================================================
+# ALERT THRESHOLDS
+# =============================================================================
+# Number of days before expiration to trigger alerts
+
+thresholds:
+  critical: 7    # Trigger critical alert when cert expires within 7 days
+  warning: 30    # Trigger warning alert when cert expires within 30 days
+
+# =============================================================================
+# EMAIL ALERTS
+# =============================================================================
+
+alerts:
+  email:
+    enabled: false
+    smtp_host: smtp.gmail.com
+    smtp_port: 587
+    smtp_user: your-email@gmail.com
+    smtp_password: "${SMTP_PASSWORD}"  # Set via environment variable
+    from: CertWatch <alerts@example.com>
+    to:
+      - ops-team@example.com
+      - devops@example.com
+
+  # =============================================================================
+  # WEBHOOK ALERTS
+  # =============================================================================
+  # Generic webhook for custom integrations
+
+  webhook:
+    enabled: false
+    url: "https://hooks.example.com/cert-alerts"
+    method: POST
+    headers:
+      Authorization: "Bearer ${WEBHOOK_TOKEN}"
+      Content-Type: application/json
+
+  # =============================================================================
+  # SLACK ALERTS
+  # =============================================================================
+
+  slack:
+    enabled: false
+    webhook_url: "${SLACK_WEBHOOK_URL}"
+    channel: "#cert-alerts"
+    username: CertWatch
+
+  # =============================================================================
+  # DISCORD ALERTS
+  # =============================================================================
+
+  discord:
+    enabled: false
+    webhook_url: "${DISCORD_WEBHOOK_URL}"
+
+  # =============================================================================
+  # TELEGRAM ALERTS
+  # =============================================================================
+
+  telegram:
+    enabled: false
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    chat_id: "${TELEGRAM_CHAT_ID}"
+
+  # =============================================================================
+  # PAGERDUTY ALERTS
+  # =============================================================================
+
+  pagerduty:
+    enabled: false
+    integration_key: "${PAGERDUTY_KEY}"
+
+# =============================================================================
+# MONITORED TARGETS
+# =============================================================================
+# Add certificates you want to monitor here
+
+targets:
+  # Example: Production HTTPS service
+  - name: Production API
+    host: api.example.com
+    port: 443
+    # Custom thresholds for this target (optional, uses defaults if omitted)
+    # critical_threshold_days: 14
+    # warning_threshold_days: 45
+    # alert_on_connection_error: true
+
+  # Example: Mail server with custom port
+  - name: IMAP Mail Server
+    host: mail.example.com
+    port: 993
+    alert_on_connection_error: true
+
+  # Example: Internal service with self-signed cert
+  - name: Internal Dashboard
+    host: internal.local
+    port: 8443
+    skip_verify: true  # Skip TLS verification for self-signed certs
+    timeout_seconds: 5
+
+  # Example: Multiple domains on same server
+  - name: Main Website
+    host: www.example.com
+    port: 443
+
+  - name: Blog
+    host: blog.example.com
+    port: 443
+
+# =============================================================================
+# CERTIFICATE STORE SETTINGS
+# =============================================================================
+
+# Path to store certificate state (for persistence between runs)
+store_path: ~/.config/certwatch/certs.json
+
+# Store type: file (currently only file is supported)
+store_type: file
