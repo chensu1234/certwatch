@@ -1,0 +1,52 @@
+# CertWatch Configuration
+# SSL/TLS Certificate Monitoring Tool
+
+# Monitored targets - each host will be checked periodically
+targets:
+  - host: example.com
+    port: 443
+    warning_days: 30    # Alert 30 days before expiration
+    critical_days: 7   # Critical alert 7 days before expiration
+
+  - host: api.example.com
+    port: 443
+    warning_days: 14
+    critical_days: 3
+
+  - host: mail.example.com
+    port: 993
+    warning_days: 30
+    critical_days: 7
+
+# Alert configuration
+alerts:
+  # Email notifications via SMTP
+  email:
+    enabled: false
+    smtp_host: smtp.gmail.com
+    smtp_port: 587
+    username: your-email@gmail.com
+    password: your-app-password
+    from: certwatch@example.com
+    to:
+      - admin@example.com
+      - ops-team@example.com
+
+  # Slack webhook notifications
+  slack:
+    enabled: false
+    webhook_url: https://hooks.slack.com/services/xxx/yyy/zzz
+
+  # Generic webhook for custom integrations (PagerDuty,钉钉,企业微信, etc.)
+  webhook:
+    enabled: false
+    url: https://your-webhook-endpoint.com/alert
+    method: POST  # GET or POST
+
+# Check interval in seconds (default: 3600 = 1 hour)
+check_interval: 3600
+
+# Logging configuration
+log:
+  level: info        # debug, info, warn, error
+  file: ./log/certwatch.log
